@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maria C. Chacon | Microblading Gallery</title>
+    <style>
+        :root {
+            --primary-color: #333;
+            --secondary-color: #8e7c7c; /* Muted brownish-pink for accents */
+            --bg-color: #fff;
+            --light-bg: #f9f9f9;
+            --font-main: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            --font-serif: 'Georgia', serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-main);
+            color: var(--primary-color);
+            line-height: 1.6;
+            background-color: var(--bg-color);
+        }
+
+        /* Navigation (Consistent with Blog) */
+        header {
+            background: #fff;
+            padding: 20px 40px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--primary-color);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* Intro Section */
+        .intro-section {
+            text-align: center;
+            padding: 80px 20px 40px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .intro-title {
+            font-family: var(--font-serif);
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            font-weight: normal;
+        }
+
+        .intro-text {
+            color: #666;
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 35px;
+            background-color: var(--primary-color);
+            color: #fff;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.8rem;
+            transition: background 0.3s;
+            border: none;
+            cursor: pointer;
+            margin-bottom: 40px;
+        }
+
+        .btn:hover {
+            background-color: var(--secondary-color);
+        }
+
+        /* Video/Featured Area Placeholder */
+        .featured-media {
+            width: 100%;
+            max-width: 1000px;
+            height: 400px;
+            background-color: #eee;
+            margin: 0 auto 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-family: var(--font-serif);
+            font-style: italic;
+        }
+
+        /* Gallery Grid */
+        .gallery-container {
+            max-width: 1200px;
+            margin: 0 auto 100px;
+            padding: 0 20px;
+        }
+
+        .gallery-title-wrapper {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        
+        .gallery-title-wrapper h2 {
+            font-family: var(--font-serif);
+            font-weight: normal;
+            font-size: 2rem;
+            display: inline-block;
+            background: #fff;
+            padding: 0 20px;
+            z-index: 2;
+            position: relative;
+        }
+
+        .gallery-title-wrapper::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: #ddd;
+            z-index: 1;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            cursor: pointer;
+            overflow: hidden;
+            background: #f0f0f0;
+            aspect-ratio: 1 / 1; /* Square images */
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .gallery-item:hover .overlay {
+            opacity: 1;
+        }
+
+        .overlay-text {
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.8rem;
+            border: 1px solid #fff;
+            padding: 10px 20px;
+        }
+
+        /* Lightbox (Modal) */
+        .lightbox {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            padding-top: 50px;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.9);
+        }
+
+        .lightbox-content {
+            margin: auto;
+            display: block;
+            width: 80%;
+            max-width: 800px;
+            max-height: 80vh;
+            object-fit: contain;
+        }
+
+        .close {
+            position: absolute;
+            top: 15px;
+            right: 35px;
+            color: #f1f1f1;
+            font-size: 40px;
+            font-weight: bold;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: #bbb;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #222;
+            color: #fff;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-family: var(--font-serif);
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .copyright {
+            margin-top: 40px;
+            color: #666;
+            font-size: 0.8rem;
+        }
+        
+        @media (max-width: 768px) {
+            header { flex-direction: column; padding: 15px; }
+            nav ul { margin-top: 15px; flex-wrap: wrap; justify-content: center; }
+            .intro-title { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo">Maria C. Chacon</a>
+        <nav>
+            <ul>
+                <li><a href="#">Services</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Beauty Blog</a></li>
+                <li><a href="#" style="color: var(--secondary-color);">Gallery</a></li>
+                <li><a href="#book" style="color: var(--secondary-color); font-weight: bold;">Book Now</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="intro-section">
+        <h1 class="intro-title">Microblading Gallery</h1>
+        <p class="intro-text">
+            Explore my gallery of real before & after transformations. Each brow design is tailored to individual facial features and preferences—a truly exclusive enhancement, crafted solely for you.
+        </p>
+        <a href="#book" class="btn">Book Your Appointment</a>
+    </section>
+
+    <div class="featured-media">
+        Featured Transformation Video / Hero Image
+    </div>
+
+    <div class="gallery-container">
+        <div class="gallery-title-wrapper">
+            <h2>Microblading Results</h2>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid">
+            <div class="gallery-item" onclick="openLightbox(this)">
+                <img src="https://via.placeholder.com/600x600?text=Before+After+1" alt="Microblading Result 1">
+                <div class="overlay"><span class="overlay-text">View Fullsize</span></div>
+            </div>
+            <div class="gallery-item" onclick="openLightbox(this)">
+                <img src="https://via.placeholder.com/600x600?text=Before+After+2" alt="Microblading Result 2">
+                <div class="overlay"><span class="overlay-text">View Fullsize</span></div>
+            </div>
+            <div class="gallery-item" onclick="openLightbox(this)">
+                <img src="https://via.placeholder.com/600x600?text=Before+After+3" alt="Microblading Result 3">
+                <div class="overlay"><span class="overlay-text">View Fullsize</span></div>
+            </div>
+            <div class="gallery-item" onclick="openLightbox(this)">
+                <img src="https://via.placeholder.com/600x600?text=Before+After+4" alt="Microblading Result 4">
+                <div class="overlay"><span class="overlay-text">View Fullsize</span></div>
+            </div>
+            <div class="gallery-item" onclick="openLightbox(this)">
+                <img src="https://via.placeholder.com/600x600?text=Before+After+5" alt="Microblading Result 5">
+                <div class="overlay"><span class="overlay-text">View Fullsize</span></div>
+            </div>
+            <div class="gallery-item" onclick="openLightbox(this)">
+                <img src="https://via.placeholder.com/600x600?text=Before+After+6" alt="Microblading Result 6">
+                <div class="overlay"><span class="overlay-text">View Fullsize</span></div>
+            </div>
+             <div class="gallery-item" onclick="openLightbox(this)">
+                <img src="https://via.placeholder.com/600x600?text=Before+After+7" alt="Microblading Result 7">
+                <div class="overlay"><span class="overlay-text">View Fullsize</span></div>
+            </div>
+             <div class="gallery-item" onclick="openLightbox(this)">
+                <img src="https://via.placeholder.com/600x600?text=Before+After+8" alt="Microblading Result 8">
+                <div class="overlay"><span class="overlay-text">View Fullsize</span></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="lightboxModal" class="lightbox">
+        <span class="close" onclick="closeLightbox()">&times;</span>
+        <img class="lightbox-content" id="lightboxImg">
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <span class="footer-logo">Maria C. Chacon</span>
+            <p class="copyright">© 2026 Maria C. Chacon Beauty. All Rights Reserved.</p>
+            <p style="margin-top: 10px; font-size: 0.8rem;">123 Beauty Lane, City, State • (555) 123-4567</p>
+        </div>
+    </footer>
+
+    <script>
+        // Lightbox Functionality
+        function openLightbox(element) {
+            const modal = document.getElementById("lightboxModal");
+            const modalImg = document.getElementById("lightboxImg");
+            const imgElement = element.querySelector('img');
+            
+            modal.style.display = "flex";
+            modal.style.alignItems = "center";
+            modal.style.justifyContent = "center";
+            modalImg.src = imgElement.src;
+        }
+
+        function closeLightbox() {
+            document.getElementById("lightboxModal").style.display = "none";
+        }
+
+        // Close modal when clicking outside the image
+        document.getElementById("lightboxModal").onclick = function(e) {
+            if (e.target !== document.getElementById("lightboxImg")) {
+                closeLightbox();
+            }
+        }
+    </script>
+
+</body>
+</html>
